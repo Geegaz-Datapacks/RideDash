@@ -7,13 +7,13 @@ data_pack:
   load:
     - src
   min_format: 121
-  max_format: 121
+  max_format: 129
   zipped: false
 resource_pack:
   load:
     - src
   min_format: 89
-  max_format: 97
+  max_format: 104
   zipped: false
 
 output: build

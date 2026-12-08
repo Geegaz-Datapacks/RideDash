@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:set_components",
+  "components": {
+    "item_model": "rida:airbike_dock",
+    "item_name": {
+      "translate": "item.rida.airbike_dock",
+      "fallback": "Airbike Dock"
+    },
+    "custom_data": {
+      "rida": {
+        "id": "airbike_dock",
+        "custom_block": true
+      }
+    }
+  }
+}

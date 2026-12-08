@@ -1,5 +1,8 @@
 {
   "values": [
-    "rida:load"
+    "rida:load",
+    "rida:clock_2t",
+    "rida:clock_10t",
+    "rida:clock_1s"
   ]
 }

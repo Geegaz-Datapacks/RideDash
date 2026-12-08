@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "open": {
+      "trigger": "placed_block",
+      "conditions": {
+        "location": {
+          "type": "match_tool",
+          "predicate": {
+            "predicates": {
+              "custom_data": {
+                "rida": {
+                  "custom_block": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "rida:block/_place/advancement"
+  }
+}

@@ -4,16 +4,8 @@
     "item_model": "rida:ship_spawn_egg",
     "item_name": {
       "translate": "item.rida.ship_spawn_egg",
-      "fallback": "Airbike"
+      "fallback": "Airbike Spawn Egg"
     },
-    "lore": [
-      {
-        "text": "Ride & Dash: Airbikes",
-        "font": "rida:tooltip",
-        "color": "white",
-        "italic": false
-      }
-    ],
     "custom_data": {
       "rida": {
         "id": "ship_spawn_egg"

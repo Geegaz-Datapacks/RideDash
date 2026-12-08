@@ -1,0 +1,1 @@
+schedule function rida:clock_10t 10t

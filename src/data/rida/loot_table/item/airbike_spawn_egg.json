@@ -6,7 +6,10 @@
         {
           "type": "item",
           "name": "armor_stand",
-          "modifier": "rida:set_ship"
+          "modifier": [
+            "rida:airbike_spawn_egg",
+            "rida:tooltip"
+          ]
         }
       ]
     }
