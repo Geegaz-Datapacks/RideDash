@@ -1,4 +1,3 @@
-
 # Get the player's item
 execute on target run item replace entity 1af80582-f0f6-4ddd-b1c0-ccaf8beee947 container.0 from entity @s weapon.mainhand
 
