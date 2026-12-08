@@ -1,0 +1,10 @@
+{
+  "icon": {
+    "id": "minecraft:diamond",
+    "components": {}
+  },
+  "title": "Ride & Dash: Airbikes",
+  "items": [
+    "rida:airbike"
+  ]
+}
