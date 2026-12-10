@@ -1,0 +1,13 @@
+{
+  "icon": {
+    "id": "minecraft:barrier",
+    "components": {
+      "item_model": "rida:icon"
+    }
+  },
+  "title": "Ride & Dash: Airbikes",
+  "items": [
+    "rida:airbike",
+    "rida:airbike_spawn_egg"
+  ]
+}
