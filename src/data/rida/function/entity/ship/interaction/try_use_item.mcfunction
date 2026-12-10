@@ -1,4 +1,6 @@
 data remove storage rida:temp interaction
+# SMITHED: Skip if the item should ignore functionality
+execute if items entity 1af80582-f0f6-4ddd-b1c0-ccaf8beee947 container.0 *[custom_data~{smithed:{ignore:{functionality:1b}}}] run return fail
 # Try to use the item on the vehicle
 execute if items entity 1af80582-f0f6-4ddd-b1c0-ccaf8beee947 container.0 #rida:dyes run return run function rida:entity/ship/interaction/item/use_dye
 execute if items entity 1af80582-f0f6-4ddd-b1c0-ccaf8beee947 container.0 #minecraft:banners run return run function rida:entity/ship/interaction/item/use_banner

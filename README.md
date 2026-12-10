@@ -18,5 +18,18 @@
 
 ---
 
+<a href="https://docs.smithed.dev/conventions">
+  <img
+    src="https://github.com/Smithed-MC/Docs/blob/main/badge.png?raw=true"
+    style="image-rendering: pixelated; height: 22px"
+  />
+</a>
+<a href="https://modrinth.com/mod/unjank">
+  <img
+    src="https://github.com/Smithed-MC/unjank/blob/main/assets/badge.png?raw=true"
+    style="image-rendering: pixelated; height: 22px"
+  />
+</a>
+
 Datapack licenced under MIT - [See full licence](https://github.com/Geegaz-Datapacks/RideDash/blob/main/src/LICENSE_datapack.md)<br>
 Resourcepack licenced under CC BY 4.0 - [See full licence](https://github.com/Geegaz-Datapacks/RideDash/blob/main/src/LICENSE_resourcepack.md)

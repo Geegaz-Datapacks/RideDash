@@ -19,6 +19,7 @@ resource_pack:
 output: build
 
 require:
+  - plugins.unjank
   - beet.contrib.extra_files
   - beet.contrib.unknown_files
 pipeline:
