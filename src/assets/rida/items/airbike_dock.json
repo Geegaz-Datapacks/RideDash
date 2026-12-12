@@ -1,6 +1,14 @@
 {
   "model": {
-    "type": "model",
-    "model": "rida:block/airbike_dock"
+    "type": "condition",
+    "property": "custom_model_data",
+    "on_false": {
+      "type": "model",
+      "model": "rida:block/airbike_dock"
+    },
+    "on_true": {
+      "type": "model",
+      "model": "rida:block/airbike_dock_assembling"
+    }
   }
 }

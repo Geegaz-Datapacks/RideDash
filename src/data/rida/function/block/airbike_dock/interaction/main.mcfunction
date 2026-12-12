@@ -1,0 +1,2 @@
+execute if entity @s[tag=!rida.airbike_dock.assembling] run return run function rida:block/airbike_dock/assembling/enable
+execute if entity @s[tag=rida.airbike_dock.assembling] run return run function rida:block/airbike_dock/assembling/disable
