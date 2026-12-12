@@ -1,0 +1,3 @@
+# Check if should start/stop docking
+execute if entity @s[tag=!rida.airbike_dock.docking] at @s if entity @e[type=cat,tag=rida.ship,tag=!rida.ridden,distance=..3,limit=1] run function rida:block/airbike_dock/docking/enable
+execute if entity @s[tag=rida.airbike_dock.docking] at @s unless entity @e[type=cat,tag=rida.ship,tag=!rida.ridden,distance=..0.1,limit=1] run function rida:block/airbike_dock/docking/disable
