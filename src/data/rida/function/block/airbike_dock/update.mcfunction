@@ -1,5 +1,9 @@
+execute unless block ~ ~-0.5 ~ crafter run return fail
+
+# Model update
+
+
 # Observer support
-setblock ~ ~ ~ crafter[orientation=south_up] replace
-setblock ~ ~ ~ crafter[orientation=north_up] replace
+
 
 # Comparator support
