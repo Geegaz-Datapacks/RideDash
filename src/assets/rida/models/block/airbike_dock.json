@@ -1,0 +1,11 @@
+{
+	"parent": "minecraft:block/cube_directional",
+	"textures": {
+		"north": "rida:block/airbike_dock_front",
+		"south": "rida:block/airbike_dock_back",
+		"east": "rida:block/airbike_dock_side",
+		"west": "rida:block/airbike_dock_side",
+		"up": "rida:block/airbike_dock_top",
+		"down": "rida:block/airbike_dock_bottom"
+	}
+}

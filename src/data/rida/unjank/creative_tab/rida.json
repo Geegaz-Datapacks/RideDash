@@ -7,7 +7,7 @@
   },
   "title": "Ride & Dash: Airbikes",
   "items": [
-    "rida:airbike",
-    "rida:airbike_spawn_egg"
+    "rida:airbike_spawn_egg",
+    "rida:airbike_dock"
   ]
 }

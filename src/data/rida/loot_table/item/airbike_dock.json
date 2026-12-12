@@ -7,7 +7,7 @@
           "type": "item",
           "name": "furnace",
           "modifier": [
-            "rida:airbike_dock",
+            "rida:item/airbike_dock",
             "rida:tooltip"
           ]
         }

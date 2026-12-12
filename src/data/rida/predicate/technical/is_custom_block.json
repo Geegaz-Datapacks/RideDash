@@ -1,0 +1,14 @@
+{
+  "type": "location_check",
+  "predicate": {
+    "block": {
+      "predicates": {
+        "custom_data": {
+          "rida": {
+            "custom_block": true
+          }
+        }
+      }
+    }
+  }
+}
