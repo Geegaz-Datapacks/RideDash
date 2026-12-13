@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rida:item/airbike_spawn_egg",
+    "particle": "rida:item/airbike_spawn_egg"
+  }
+}

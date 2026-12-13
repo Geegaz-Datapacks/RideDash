@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:set_components",
+  "components": {
+    "!food":{},
+    "!consumable":{},
+    "item_model": "rida:airbike_seat",
+    "item_name": {
+      "translate": "item.rida.airbike_seat",
+      "fallback": "Airbike Seat"
+    },
+    "custom_data": {
+      "rida": {
+        "id": "airbike_seat"
+      }
+    },
+    "max_stack_size": 1,
+    "max_damage": 20
+  }
+}

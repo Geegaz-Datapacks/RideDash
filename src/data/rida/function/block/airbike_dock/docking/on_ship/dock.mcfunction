@@ -1,6 +1,6 @@
 # Snap the ship to the dock
-tp @s ~ ~ ~ ~90 ~
-execute on passengers run rotate @s ~90 ~
+tp @s ~ ~ ~
+execute on passengers run rotate @s ~ ~
 # Prevent the ship from moving
 data merge entity @s {NoAI:true}
 

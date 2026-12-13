@@ -6,6 +6,7 @@
 		"east": "rida:block/airbike_dock_side",
 		"west": "rida:block/airbike_dock_side",
 		"up": "rida:block/airbike_dock_top",
-		"down": "rida:block/airbike_dock_bottom"
+		"down": "rida:block/airbike_dock_bottom",
+		"particle": "rida:block/airbike_dock_front"
 	}
 }

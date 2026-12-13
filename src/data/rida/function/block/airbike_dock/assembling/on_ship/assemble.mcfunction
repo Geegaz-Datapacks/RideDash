@@ -7,6 +7,7 @@ data remove storage rida:temp assembling.rida.health
 
 # TODO: calculate stats from the parts
 # TODO: apply the stats
+# TODO: set custom name
 
 data modify entity @s data.rida set from storage rida:temp assembling.rida
 

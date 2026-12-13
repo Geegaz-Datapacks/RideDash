@@ -1,9 +1,9 @@
 {
   "type": "minecraft:set_components",
   "components": {
-    "item_model": "rida:ship_spawn_egg",
+    "item_model": "rida:airbike_spawn_egg",
     "item_name": {
-      "translate": "item.rida.ship_spawn_egg",
+      "translate": "item.rida.airbike_spawn_egg",
       "fallback": "Airbike Spawn Egg"
     },
     "custom_data": {
@@ -20,7 +20,6 @@
       "Tags": [
         "rida.summon"
       ]
-    },
-    "max_stack_size": 1
+    }
   }
 }
