@@ -11,5 +11,5 @@ data modify block ~ ~ ~ components set from storage rida:temp block.components
 # Use the rotation data to summon the entity facing the right direction
 function rida:block/airbike_dock/place_macro with storage rida:temp block
 
-# Store the dock's selector for later use
-execute positioned ~ ~0.5 ~ as @e[type=item_display,tag=rida.airbike_dock,distance=..0.1,limit=1] run function rida:entity/store_selector
+# Set the id for this dock
+execute positioned ~ ~0.5 ~ store result score @e[type=item_display,tag=rida.airbike_dock,distance=..0.1,limit=1] rida.id run scoreboard players add $airbike_dock rida.id 1

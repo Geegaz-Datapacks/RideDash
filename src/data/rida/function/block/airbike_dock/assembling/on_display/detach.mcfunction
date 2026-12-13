@@ -1,6 +1,9 @@
-tag @s add rida.airbike_dock_display
 ride @s dismount
 
-# Store the display's selector
-function gu:generate
-data modify storage rida:temp dock.assembling.display set from storage gu:main out
+tag @s add rida.airbike_dock_display
+
+# Store the id of the parent dock
+scoreboard players operation @s rida.id = $id rida.var
+
+# Get the display's items to update the dock
+data modify storage rida:temp assembling.slots set from entity @s item.components."minecraft:container"

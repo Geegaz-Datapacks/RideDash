@@ -1,18 +1,18 @@
 tag @s add rida.airbike_dock.assembling
 tag @s remove rida.airbike_dock.docking
 
-# Get the dock's selector to store it in the interactions
-data modify storage rida:temp dock.selector set from entity @s data.rida.selector
+# Store the dock's id
+scoreboard players operation $id rida.var = @s rida.id
 
-data remove storage rida:temp dock.assembling
-# Create the interactions and store their selectors
-execute positioned ^1 ^ ^ summon interaction run function rida:block/airbike_dock/assembling/on_interaction/setup {part:"nose"}
-execute positioned ^ ^ ^ summon interaction run function rida:block/airbike_dock/assembling/on_interaction/setup {part:"body"}
-execute positioned ^-1 ^ ^ summon interaction run function rida:block/airbike_dock/assembling/on_interaction/setup {part:"thruster"}
-# Disassemble the bike and store the display's selector
-execute as @n[type=cat,tag=rida.ship,distance=..0.1] run function rida:block/airbike_dock/assembling/on_ship/disassemble
+# Disassemble the bike and store its current data and the display's items
+execute as @n[type=cat,tag=rida.ship.docked,distance=..0.1] run function rida:block/airbike_dock/assembling/on_ship/disassemble
+data modify entity @s data.rida set from storage rida:temp assembling.rida
+# Create the interactions
+execute positioned ^1 ^ ^ summon interaction run function rida:block/airbike_dock/assembling/on_interaction/setup {slot:0}
+execute positioned ^ ^ ^ summon interaction run function rida:block/airbike_dock/assembling/on_interaction/setup {slot:1}
+execute positioned ^-1 ^ ^ summon interaction run function rida:block/airbike_dock/assembling/on_interaction/setup {slot:2}
 
-# Store all the selectors in the dock
-data modify entity @s data.rida.assembling set from storage rida:temp dock.assembling
+# Update the parts and visuals from the display
+function rida:block/airbike_dock/assembling/update
 
-function rida:block/airbike_dock/update
+execute if block ~ ~-0.5 ~ crafter run function rida:block/airbike_dock/update

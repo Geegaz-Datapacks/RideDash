@@ -1,6 +1,9 @@
 tag @s remove rida.airbike_dock.docking
 
-# Use the stored selector
-function rida:block/airbike_dock/docking/on_ship/stop with entity @s data.rida
+# Store the dock's id
+scoreboard players operation $id rida.var = @s rida.id
 
-function rida:block/airbike_dock/update
+# Undock the ship
+execute as @n[type=cat,tag=rida.ship.docked,distance=..3,predicate=rida:technical/matches_id] run function rida:block/airbike_dock/docking/on_ship/undock
+
+execute if block ~ ~-0.5 ~ crafter run function rida:block/airbike_dock/update
