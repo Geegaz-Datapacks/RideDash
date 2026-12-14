@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:set_components",
+  "components": {
+    "!food":{},
+    "!consumable":{},
+    "item_model": "rida:airbike_thruster",
+    "item_name": {
+      "translate": "item.rida.airbike_thruster",
+      "fallback": "Airbike Thruster"
+    },
+    "max_stack_size": 1
+  }
+}

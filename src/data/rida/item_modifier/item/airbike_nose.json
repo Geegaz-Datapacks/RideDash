@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:set_components",
+  "components": {
+    "!food":{},
+    "!consumable":{},
+    "item_model": "rida:airbike_nose",
+    "item_name": {
+      "translate": "item.rida.airbike_nose",
+      "fallback": "Airbike Nose"
+    },
+    "max_stack_size": 1
+  }
+}

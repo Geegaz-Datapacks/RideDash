@@ -1,0 +1,29 @@
+{
+  "type": "sequence",
+  "functions": [
+    {
+      "type": "set_components",
+      "components": {
+        "item_model": "rida:racer_body",
+        "custom_data": {
+          "rida": {
+            "id": "racer_body",
+            "part": {
+              "model": "racer",
+              "slot": "body"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "set_lore",
+      "mode": "append",
+      "entity": "this",
+      "lore": [
+        "",
+        "TODO: set stats"
+      ]
+    }
+  ]
+}

@@ -1,13 +1,12 @@
 {
-  "type":  "minecraft:set_components",
-  "components": {
-    "lore": [
-      {
-        "text": "Ride & Dash: Airbikes",
-        "font": "rida:tooltip",
-        "color": "white",
-        "italic": false
-      }
-    ]
-  }
+  "type": "minecraft:set_lore",
+  "mode": "append",
+  "lore": [
+    {
+      "text": "Ride & Dash: Airbikes",
+      "font": "rida:tooltip",
+      "color": "white",
+      "italic": false
+    }
+  ]
 }

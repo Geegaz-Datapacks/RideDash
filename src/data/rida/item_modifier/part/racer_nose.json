@@ -1,0 +1,29 @@
+{
+  "type": "sequence",
+  "functions": [
+    {
+      "type": "set_components",
+      "components": {
+        "item_model": "rida:racer_nose",
+        "custom_data": {
+          "rida": {
+            "id": "racer_nose",
+            "part": {
+              "model": "racer",
+              "slot": "nose"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "set_lore",
+      "mode": "append",
+      "entity": "this",
+      "lore": [
+        "",
+        "TODO: set stats"
+      ]
+    }
+  ]
+}

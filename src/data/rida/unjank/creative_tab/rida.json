@@ -7,8 +7,29 @@
   },
   "title": "Ride & Dash: Airbikes",
   "items": [
-    "rida:airbike_spawn_egg",
-    "rida:airbike_dock",
-    "rida:airbike_seat"
+    {
+      "type": "unjank:loot",
+      "loot": "rida:item/airbike_spawn_egg"
+    },
+    {
+      "type": "unjank:loot",
+      "loot": "rida:item/airbike_dock"
+    },
+    {
+      "type": "unjank:loot",
+      "loot": "rida:item/airbike_seat"
+    },
+    {
+      "type": "unjank:loot",
+      "loot": "rida:item/racer_nose"
+    },
+    {
+      "type": "unjank:loot",
+      "loot": "rida:item/racer_body"
+    },
+    {
+      "type": "unjank:loot",
+      "loot": "rida:item/racer_thruster"
+    }
   ]
 }

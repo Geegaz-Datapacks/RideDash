@@ -1,0 +1,12 @@
+{
+  "type": "set_lore",
+  "mode": "append",
+  "lore": [
+    {
+      "translate": "part.model.racer",
+      "fallback": "Racer",
+      "color": "gray",
+      "italic": false
+    }
+  ]
+}

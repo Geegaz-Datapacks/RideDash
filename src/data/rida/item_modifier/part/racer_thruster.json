@@ -1,0 +1,29 @@
+{
+  "type": "sequence",
+  "functions": [
+    {
+      "type": "set_components",
+      "components": {
+        "item_model": "rida:racer_thruster",
+        "custom_data": {
+          "rida": {
+            "id": "racer_thruster",
+            "part": {
+              "model": "racer",
+              "slot": "thruster"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "set_lore",
+      "mode": "append",
+      "entity": "this",
+      "lore": [
+        "",
+        "TODO: set stats"
+      ]
+    }
+  ]
+}
