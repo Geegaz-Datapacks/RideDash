@@ -9,9 +9,9 @@ data modify storage rida:temp assembling.slot.item set from entity 1af80582-f0f6
 
 # Store the item's data
 # We can assume the slot doesn't exist yet since we couldn't get its data
-data modify storage rida:temp slots append from storage rida:temp slot
+data modify storage rida:temp assembling.slots append from storage rida:temp assembling.slot
 # Remove the item from the player
 execute on target run function rida:block/airbike_dock/assembling/on_player/add
 
 # Update the dock and the display
-execute as @n[type=item_display,tag=rida.airbike_dock.assembling,distance=..1,predicate=rida:technical/matches_id] at @s run function rida:block/airbike_dock/assembling/update
+execute as @n[type=item_display,tag=rida.airbike_dock.assembling,distance=..2,predicate=rida:technical/matches_id] at @s run function rida:block/airbike_dock/assembling/update

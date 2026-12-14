@@ -7,4 +7,4 @@ data modify entity 1af80582-f0f6-4ddd-b1c0-ccaf8beee947 item set from storage ri
 execute on target run function rida:block/airbike_dock/assembling/on_player/remove
 
 # Update the dock and the display
-execute as @n[type=item_display,tag=rida.airbike_dock.assembling,distance=..1,predicate=rida:technical/matches_id] at @s run function rida:block/airbike_dock/assembling/update
+execute as @n[type=item_display,tag=rida.airbike_dock.assembling,distance=..2,predicate=rida:technical/matches_id] at @s run function rida:block/airbike_dock/assembling/update

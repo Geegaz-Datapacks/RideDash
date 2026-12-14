@@ -20,8 +20,8 @@ COLORS: list = [
   "pink"
 ]
 PARTS: list = [
-  "body",
   "nose",
+  "body",
   "thruster"
 ]
 

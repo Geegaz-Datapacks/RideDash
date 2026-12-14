@@ -10,6 +10,9 @@ data modify storage rida:temp assembling.rotation set from entity @s Rotation[0]
 function rida:block/airbike_dock/assembling/create_display with storage rida:temp assembling
 execute positioned ~ ~1 ~ as @n[type=item_display,tag=rida.ship_display,distance=..0.1] run function rida:block/airbike_dock/assembling/on_display/detach
 
+# Get the seat from the player and store its data
+execute as @p[tag=rida.interacted] run function rida:block/airbike_dock/assembling/on_player/seat
+
 data modify storage rida:temp assembling.rida.health set value 20f
 
 # TODO: set health from damage

@@ -11,7 +11,7 @@ execute store result score $item_id rida.var run function rida:block/airbike_doc
 execute unless score $item_id rida.var = $item_id rida.var run return fail
 
 # Prepare the slot data - we put the display's items in storage to avoid serializing the entity's data every time
-data remove storage rida:temp assembling
+data modify storage rida:temp assembling set value {slot:{},slots:[]}
 data modify storage rida:temp assembling.slot.slot set from entity @s data.rida.slot
 data modify storage rida:temp assembling.slots set from entity @n[type=item_display,tag=rida.airbike_dock_display,distance=..2,predicate=rida:technical/matches_id] item.components."minecraft:container"
 

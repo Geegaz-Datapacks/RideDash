@@ -1,4 +1,4 @@
-ride @s mount @n[type=cat,tag=rida.assembling_ship,distance=..1]
+ride @s mount @n[type=cat,tag=rida.ship.assembling,distance=..2]
 
 tag @s remove rida.airbike_dock_display
 
