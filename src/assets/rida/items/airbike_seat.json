@@ -1,6 +1,209 @@
 {
   "model": {
-    "type": "model",
-    "model": "rida:item/airbike_seat"
+    "type": "select",
+    "property": "display_context",
+    "fallback": {
+      "type": "model",
+      "model": "rida:item/airbike_seat"
+    },
+    "cases": [
+      {
+        "when": "head",
+        "model": {
+          "type": "composite",
+          "models": [
+            {
+              "type": "model",
+              "model": "rida:ship/seat"
+            },
+            {
+              "type": "minecraft:select",
+              "property": "minecraft:custom_model_data",
+              "fallback": {
+                "type": "minecraft:empty"
+              },
+              "cases": [
+                {
+                  "when": "minecraft:white_banner",
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "rida:ship/banner",
+                    "model": {
+                      "type": "minecraft:banner",
+                      "color": "white"
+                    }
+                  }
+                },
+                {
+                  "when": "minecraft:light_gray_banner",
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "rida:ship/banner",
+                    "model": {
+                      "type": "minecraft:banner",
+                      "color": "light_gray"
+                    }
+                  }
+                },
+                {
+                  "when": "minecraft:gray_banner",
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "rida:ship/banner",
+                    "model": {
+                      "type": "minecraft:banner",
+                      "color": "gray"
+                    }
+                  }
+                },
+                {
+                  "when": "minecraft:black_banner",
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "rida:ship/banner",
+                    "model": {
+                      "type": "minecraft:banner",
+                      "color": "black"
+                    }
+                  }
+                },
+                {
+                  "when": "minecraft:brown_banner",
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "rida:ship/banner",
+                    "model": {
+                      "type": "minecraft:banner",
+                      "color": "brown"
+                    }
+                  }
+                },
+                {
+                  "when": "minecraft:red_banner",
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "rida:ship/banner",
+                    "model": {
+                      "type": "minecraft:banner",
+                      "color": "red"
+                    }
+                  }
+                },
+                {
+                  "when": "minecraft:orange_banner",
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "rida:ship/banner",
+                    "model": {
+                      "type": "minecraft:banner",
+                      "color": "orange"
+                    }
+                  }
+                },
+                {
+                  "when": "minecraft:yellow_banner",
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "rida:ship/banner",
+                    "model": {
+                      "type": "minecraft:banner",
+                      "color": "yellow"
+                    }
+                  }
+                },
+                {
+                  "when": "minecraft:lime_banner",
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "rida:ship/banner",
+                    "model": {
+                      "type": "minecraft:banner",
+                      "color": "lime"
+                    }
+                  }
+                },
+                {
+                  "when": "minecraft:green_banner",
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "rida:ship/banner",
+                    "model": {
+                      "type": "minecraft:banner",
+                      "color": "green"
+                    }
+                  }
+                },
+                {
+                  "when": "minecraft:cyan_banner",
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "rida:ship/banner",
+                    "model": {
+                      "type": "minecraft:banner",
+                      "color": "cyan"
+                    }
+                  }
+                },
+                {
+                  "when": "minecraft:light_blue_banner",
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "rida:ship/banner",
+                    "model": {
+                      "type": "minecraft:banner",
+                      "color": "light_blue"
+                    }
+                  }
+                },
+                {
+                  "when": "minecraft:blue_banner",
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "rida:ship/banner",
+                    "model": {
+                      "type": "minecraft:banner",
+                      "color": "blue"
+                    }
+                  }
+                },
+                {
+                  "when": "minecraft:purple_banner",
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "rida:ship/banner",
+                    "model": {
+                      "type": "minecraft:banner",
+                      "color": "purple"
+                    }
+                  }
+                },
+                {
+                  "when": "minecraft:magenta_banner",
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "rida:ship/banner",
+                    "model": {
+                      "type": "minecraft:banner",
+                      "color": "magenta"
+                    }
+                  }
+                },
+                {
+                  "when": "minecraft:pink_banner",
+                  "model": {
+                    "type": "minecraft:special",
+                    "base": "rida:ship/banner",
+                    "model": {
+                      "type": "minecraft:banner",
+                      "color": "pink"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
   }
 }

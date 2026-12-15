@@ -1,6 +1,20 @@
 {
   "model": {
-    "type": "model",
-    "model": "rida:item/racer_body"
+    "type": "select",
+    "property": "display_context",
+    "cases": [
+      {
+        "when": "head",
+        "model": {
+          "type": "select",
+          "property": "custom_model_data",
+          "cases": []
+        }
+      }
+    ],
+    "fallback": {
+      "type": "model",
+      "model": "rida:item/racer_body"
+    }
   }
 }

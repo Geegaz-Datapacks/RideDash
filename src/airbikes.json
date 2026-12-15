@@ -1,0 +1,34 @@
+{
+  "racer": {
+    "default_color": "red",
+    "paletted_item_textures": [
+      "rida:item/racer_nose",
+      "rida:item/racer_body",
+      "rida:item/racer_thruster"
+    ],
+    "paletted_part_textures": [
+      "rida:ship/racer_color"
+    ],
+    "nose": {
+      "item": "rida:racer_nose",
+      "item_model": "rida:item/racer/nose",
+      "part_model": "rida:ship/racer/nose",
+      "part_paletted_texture": "1",
+      "stats": [3,0,3]
+    },
+    "body": {
+      "item": "rida:racer_body",
+      "item_model": "rida:item/racer/body",
+      "part_model": "rida:ship/racer/body",
+      "part_paletted_texture": "1",
+      "stats": [0,4,3]
+    },
+    "thruster": {
+      "item": "rida:racer_thruster",
+      "item_model": "rida:item/racer/thruster",
+      "part_model": "rida:ship/racer/thruster",
+      "part_paletted_texture": "1",
+      "stats": [5,2,0]
+    }
+  }
+}

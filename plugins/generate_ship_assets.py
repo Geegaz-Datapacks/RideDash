@@ -1,47 +1,30 @@
 from beet import Context, Texture, Model, ItemModel, JsonFile
 from beet.core.utils import JsonDict
 
-COLORS: list = [
-  "white",
-  "light_gray",
-  "gray",
-  "black",
-  "brown",
-  "red",
-  "orange",
-  "yellow",
-  "lime",
-  "green",
-  "cyan",
-  "light_blue",
-  "blue",
-  "purple",
-  "magenta",
-  "pink"
-]
-PARTS: list = [
-  "nose",
-  "body",
-  "thruster"
-]
+from .airbikes import Ship, ShipPart, COLORS, PARTS
 
+#region Atlas
 
-def generate_atlas(ctx: Context, texture_paths: list):
+def split_palette(ctx: Context):
   '''
-  Add paletted permutations to the blocks atlas<br><br>
-  **Note:** palette_colors is a 4*16 image that gets split by this function<br> 
-  to create 16 palette images, since it's easier to edit a single image
+  Split the palette image using Pillow and remove it from the output pack
   '''
-  atlas = ctx.assets.atlases["minecraft:blocks"]
-
-  # Split palette_colors using Pillow and remove it from the output pack
   colors_image = ctx.assets.textures.pop("rida:palettes/ship_colors").image
   for color_index in range(len(COLORS)):
     color = COLORS[color_index]
     color_image = colors_image.crop((0, color_index, 4, color_index+1))
     ctx.assets.textures[f"rida:palettes/ship_{color}"] = Texture(color_image)
-  
+
+
+def generate_atlas(ctx: Context, atlas: str)->list:
+  '''
+  Add paletted permutations to the blocks atlas and returns a reference to the textures list<br><br>
+  **Note:** palette_colors is a 4*16 image that gets split by this function<br> 
+  to create 16 palette images, since it's easier to edit a single image
+  '''
+
   # Create the paletted permutations based on the list of colors
+  # and reference all textures that should be paletted
   atlas_paletted = {
     "type": "paletted_permutations",
     "palette_key": "rida:ship_base",
@@ -52,23 +35,23 @@ def generate_atlas(ctx: Context, texture_paths: list):
   for color in COLORS:
     atlas_paletted["permutations"][color] = f"rida:ship_{color}"
 
-  # Add a reference to all textures that should be paletted
-  for path in texture_paths:
-    atlas_paletted["textures"].append(path)
-  
-  atlas.data["sources"].append(atlas_paletted)
+  ctx.assets.atlases[atlas].data["sources"].append(atlas_paletted)
+  return atlas_paletted["textures"]
 
+#endregion
 
-def generate_models(ctx: Context, model_path: str, texture_path: str, target_texture: str = "layer0"):
+#region Models
+
+def generate_paletted_model(ctx: Context, model_path: str, target_texture: str):
   '''
   Replace the `target_texture` of the source model at `model_path` by a reference<br>
-  and create a child model for every color with the base `texture_path`
+  and create a child model for every color, using the original value of the `target_texture`
   '''
   parent_model = ctx.assets.models.get(model_path)
   if not parent_model:
-    print("Model doesn't exist")
-    return # Skip model if it doesn't exist
-  
+    return print(f"Model {model_path} doesn't exist")
+
+  texture_path = parent_model.data["textures"][target_texture]
   parent_model.data["textures"][target_texture] = f"#color"
 
   for color in COLORS:
@@ -81,10 +64,13 @@ def generate_models(ctx: Context, model_path: str, texture_path: str, target_tex
     }
     ctx.assets.models[child_model_path] = Model(child_model_data)
 
+#endregion
 
-def generate_paletted_item_model(ctx: Context, item_path: str, model_path:str, index: int = 0):
+#region Items
+
+def get_model_colors(model_path:str)->list:
   '''
-  Create the item model and add a select case for each color
+  Get a list of the model variation for each dye color
   '''
   # Dye color
   select_cases: list = []
@@ -96,116 +82,77 @@ def generate_paletted_item_model(ctx: Context, item_path: str, model_path:str, i
         "model": f"{model_path}_{color}"
       }
     })
-
-  ctx.assets.item_models[item_path] = ItemModel({
-      "model": {
-        "type": "select",
-        "property": "custom_model_data",
-        "index": index,
-        "cases": select_cases,
-        "fallback": {
-          "type": "empty"
-        }
-      }
-    })
+  
+  return select_cases
 
 
-def generate_ship_item_model(ctx: Context, ships: JsonDict):
+def get_banner_colors()->list:
   '''
-  Create the ship model using a composite of all the parts
-  
-  Part   | Nose | Body | Thruster | All | Banner
-  -------|------|------|----------|-----|--------
-  Index  | 0    | 1    | 2        | 3   | 4
-  Format |`name`|`name`| `name`   |`id` |`id`
-  
-  Example: `["racer","rustbucket","brilliant","minecraft:red_dye","minecraft:red_banner"]`
+  Get a list of the models for each banner color
   '''
-  ship_composite: list = []
-
-  # The seat is always the same - add it first to the composite
-  ship_composite.append({
-    "type": "minecraft:model",
-    "model": "rida:ship/seat"
-  })
-  
-  # Nested "select" are structured this way:
-  # part (3)
-  # └ ship (?)
-  #   └ color (16)
-  # Transformation is set on the part's parent model display, to apply it to all of its models
-  
-  # Parts
-  for part_index in range(len(PARTS)):
-    part = PARTS[part_index]
-    # Ships
-    ship_sections: list = []
-    for ship in ships:
-      # Colors
-      color_sections: list = []
-      for color in COLORS:
-        color_sections.append({
-          "when": f"minecraft:{color}_dye",
-          "model": {
-            "type": "minecraft:model",
-            "model": f"rida:ship/{ship}_{part}_{color}"
-          }
-        })
-      ship_sections.append({
-        "when": ship,
-        "model": {
-          "type": "minecraft:select",
-          "property": "minecraft:custom_model_data",
-          "index": 3,
-          "cases": color_sections,
-          "fallback": {
-            "type": "minecraft:empty"
-          }
-        }
-      })
-    ship_composite.append({
-      "type": "minecraft:select",
-      "property": "minecraft:custom_model_data",
-      "index": part_index,
-      "cases": ship_sections,
-      "fallback": {
-        "type": "minecraft:empty"
-      }
-    })
-
-  # Add banner colors to the composite model sections
-  banner_color_sections = []
+  # Banner color
+  select_cases: list = []
   for color in COLORS:
-    banner_color_sections.append({
+    select_cases.append({
       "when": f"minecraft:{color}_banner",
       "model": {
         "type": "minecraft:special",
         "base": "rida:ship/banner",
         "model": {
           "type": "minecraft:banner",
-          "color": color
+          "color": f"{color}"
         }
       }
     })
-  ship_composite.append({
-    "type": "minecraft:select",
-    "property": "minecraft:custom_model_data",
-    "index": 4,
-    "cases": banner_color_sections,
-    "fallback": {
-      "type": "minecraft:empty"
-    }
-  })
+  
+  return select_cases
 
-  ctx.assets.item_models["rida:ship"] = ItemModel({
-    "model": {
-      "type": "composite",
-      "models": ship_composite
+
+def generate_paletted_item(ctx: Context, item_name: str, item_model_path: str, part_model_path: str, default_color: str):
+  item_select = {
+    "type": "select",
+    "property": "custom_model_data",
+    "cases": get_model_colors(item_model_path),
+    "fallback": {
+      "type": "model",
+      "model": f"{item_model_path}_{default_color}"
     }
-  })
+  }
+
+  part_select = {
+    "type": "select",
+    "property": "custom_model_data",
+    "cases": get_model_colors(part_model_path),
+    "fallback": {
+      "type": "model",
+      "model": f"{part_model_path}_{default_color}"
+    }
+  }
+
+  item_model = {
+    "model": {
+      "type": "select",
+      "property": "display_context",
+      "cases": [
+        {
+          "when": "head",
+          "model": part_select
+        }
+      ],
+      "fallback": item_select
+    }
+  }
+
+  ctx.assets.item_models[item_name] = ItemModel(item_model)
+
+#endregion
 
 
 def beet_default(ctx: Context):
+  split_palette(ctx)
+  item_textures = generate_atlas(ctx, "minecraft:items")
+  block_textures = generate_atlas(ctx, "minecraft:blocks")
+
   ships_file_path: str | None = ctx.meta.get("ships_file")
   if ships_file_path is None:
     return # Skip if the option doesn't exist
@@ -213,14 +160,25 @@ def beet_default(ctx: Context):
   ships_file = JsonFile(source_path=ships_file_path)
   ships: JsonDict = ships_file.data
 
-  # Doesn't matter in which order we generate assets since
-  # references are resolved when loading the pack ingame
-  texture_paths: list = []
-  for ship in ships:
-    texture = f"rida:ship/{ship}_color"
-    texture_paths.append(texture)
-    for part in PARTS:
-      model = f"rida:ship/{ship}_{part}"
-      generate_models(ctx, model, texture, "1")
-  generate_ship_item_model(ctx, ships)
-  generate_atlas(ctx, texture_paths)
+  for ship_name in ships:
+    ship = Ship.model_validate(ships[ship_name])
+    lookup: dict[str, ShipPart] = {
+      "nose": ship.nose,
+      "body": ship.body,
+      "thruster": ship.thruster
+    }
+    
+    for texture in ship.paletted_item_textures:
+      item_textures.append(texture)
+    
+    for texture in ship.paletted_part_textures:
+      block_textures.append(texture)
+
+    for part_name in PARTS:
+      part: ShipPart = lookup[part_name]
+
+      generate_paletted_model(ctx, part.item_model, part.item_paletted_texture)
+      generate_paletted_model(ctx, part.part_model, part.part_paletted_texture)
+      generate_paletted_item(ctx, part.item, part.item_model, part.part_model, ship.default_color)
+    
+    

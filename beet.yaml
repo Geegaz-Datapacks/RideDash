@@ -30,7 +30,7 @@ meta:
   babelbox:
     load: translations.csv
     namespace: rida
-  ships_file: src/ships.json
+  ships_file: src/airbikes.json
   extra_files:
     data_pack:
       - LICENSE_datapack.md
