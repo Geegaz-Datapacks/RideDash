@@ -1,0 +1,8 @@
+{
+  "type": "score",
+  "score": "rida.var",
+  "target": {
+    "type": "fixed",
+    "name": "$id"
+  }
+}

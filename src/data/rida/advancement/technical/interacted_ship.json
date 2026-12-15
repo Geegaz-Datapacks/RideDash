@@ -10,7 +10,7 @@
             "entity_type": "minecraft:interaction",
             "entity_tags": {
               "all_of": [
-                "rida.ship.interaction"
+                "rida.ship_interaction"
               ]
             }
           }
