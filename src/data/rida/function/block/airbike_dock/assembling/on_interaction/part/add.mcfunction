@@ -5,7 +5,7 @@ execute store result score $part_slot rida.var run function rida:block/airbike_d
 execute unless score $slot rida.var = $part_slot rida.var run return fail
 
 # Get the item's data
-data modify storage rida:temp assembling.slot.item set from entity 1af80582-f0f6-4ddd-b1c0-ccaf8beee947 item
+data modify storage rida:temp assembling.slot.item set from block -30000000 0 1602 item
 
 # Store the item's data
 # We can assume the slot doesn't exist yet since we couldn't get its data

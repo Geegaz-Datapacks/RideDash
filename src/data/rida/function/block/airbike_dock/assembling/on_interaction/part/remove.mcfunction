@@ -2,7 +2,7 @@
 function rida:block/airbike_dock/assembling/on_interaction/slot_macro_remove with storage rida:temp assembling.slot
 
 # Set the item from its data
-data modify entity 1af80582-f0f6-4ddd-b1c0-ccaf8beee947 item set from storage rida:temp assembling.slot.item
+data modify block -30000000 0 1602 item set from storage rida:temp assembling.slot.item
 # Give the item back to the player
 execute on target run function rida:block/airbike_dock/assembling/on_player/remove
 

@@ -1,5 +1,5 @@
 # Get the player's item
-execute on target run item replace entity 1af80582-f0f6-4ddd-b1c0-ccaf8beee947 container.0 from entity @s weapon.mainhand
+execute on target run item replace block -30000000 0 1602 container.0 from entity @s weapon.mainhand
 
 scoreboard players reset #rida.success rida.var
 execute store result score #rida.success rida.var on vehicle on passengers if entity @s[type=item_display] at @s run function rida:entity/ship/interaction/try_use_item

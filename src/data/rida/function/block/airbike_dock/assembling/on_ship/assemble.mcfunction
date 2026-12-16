@@ -1,5 +1,5 @@
 # Attach the display and get all the parts data
-execute as @n[type=item_display,tag=rida.airbike_dock_display,distance=..2,predicate=rida:technical/matches_id] run function rida:block/airbike_dock/assembling/on_display/attach
+execute as @e[type=item_display,tag=rida.airbike_dock_display,distance=..2,predicate=rida:technical/matches_id] run function rida:block/airbike_dock/assembling/on_display/attach
 
 # Apply the stored data
 data modify entity @s Health set from storage rida:temp assembling.rida.health

@@ -1,5 +1,5 @@
 # Get the dye data
-data modify storage rida:temp interaction.dye.id set from entity 1af80582-f0f6-4ddd-b1c0-ccaf8beee947 item.id
+data modify storage rida:temp interaction.dye.id set from block -30000000 0 1602 item.id
 
 # Skip if the same dye is already applied
 execute store success score #rida.success rida.var run data modify entity @s data.rida.dye set from storage rida:temp interaction.dye

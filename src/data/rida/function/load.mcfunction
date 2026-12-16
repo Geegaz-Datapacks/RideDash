@@ -75,11 +75,18 @@ scoreboard players set #rida.MAX_RIDERS rida.var 50
 # Maximum amount of recording steps (1 step = 1 second)
 scoreboard players set #rida.MAX_RECORDING_STEPS rida.var 600
 
-
+# FORCELOADING
 
 forceload add -30000000 1600
 
-# LOAD-BEARING ITEM DISPLAY
-# Used to do motion calculations and item manipulation
-# UUID: 1af80582-f0f6-4ddd-b1c0-ccaf8beee947
-summon item_display -30000000 0 1600 {UUID:[I;452461954,-252293667,-1312764753,-1947276985],Tags:[smithed.ignore],view_range:0.0}
+# LOAD-BEARING SHULKER BOX
+# Used for item manipulation (based on smithed convention)
+# Usage: block -30000000 0 1602
+setblock -30000000 0 1602 yellow_shulker_box
+
+# LOAD-BEARING MARKER
+# Used for motion calculations
+# Usage: 1af80582-f0f6-4ddd-b1c0-ccaf8beee947
+summon marker -30000000 0 1600 {UUID:[I;452461954,-252293667,-1312764753,-1947276985],Tags:[smithed.ignore]}
+
+

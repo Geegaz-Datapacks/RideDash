@@ -7,5 +7,5 @@ execute as @e[type=armor_stand,tag=rida.summon] at @s run function rida:entity/s
 # Remove "riding" tag and reset player
 execute as @a[tag=rida.riding,predicate=!rida:technical/is_riding_ship] run function rida:entity/player/stopped_riding_ship
 
-# Make sure the LOAD-BEARING ITEM DISPLAY is teleported back to the forceloaded chunk
+# Make sure the LOAD-BEARING MARKER is teleported back to the forceloaded chunk
 tp 1af80582-f0f6-4ddd-b1c0-ccaf8beee947 -30000000 0 1600

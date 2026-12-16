@@ -1,5 +1,5 @@
 # Store the player's item
-execute on target run item replace entity 1af80582-f0f6-4ddd-b1c0-ccaf8beee947 container.0 from entity @s weapon.mainhand
+execute on target run item replace block -30000000 0 1602 container.0 from entity @s weapon.mainhand
 
 item replace entity @s[gamemode=!creative] weapon.mainhand with air
 
