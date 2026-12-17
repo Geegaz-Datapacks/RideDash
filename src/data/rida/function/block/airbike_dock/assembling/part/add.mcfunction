@@ -4,8 +4,8 @@ execute if score $wrong_part rida.var matches 1 run return fail
 
 # Create the part's display - the slot has already been set from the interaction entity
 data modify storage rida:temp assembling.part.rotation set from entity @s Rotation[0]
-execute positioned ~ ~1 ~ run function rida:block/airbike_dock/assembling/create_display with storage rida:temp assembling.part
-execute positioned ~ ~1 ~ as @n[type=item_display,tag=rida.new,distance=..0.1] run function rida:block/airbike_dock/assembling/on_display/setup with storage rida:temp assembling.part
+execute positioned ~ ~0.5 ~ run function rida:block/airbike_dock/assembling/create_display with storage rida:temp assembling.part
+execute as @n[type=item_display,tag=rida.new,distance=..1] run function rida:block/airbike_dock/assembling/on_display/setup with storage rida:temp assembling.part
 
 # Remove the item from the player
 execute as @p[tag=rida.interacted] run function rida:block/airbike_dock/assembling/on_player/add

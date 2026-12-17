@@ -6,6 +6,6 @@ data merge entity @s {NoAI:true}
 
 tag @s add rida.ship.docked
 
-# Store the id of the parent dock
+# Store the parent dock's id
 scoreboard players operation @s rida.id = $id rida.var
 

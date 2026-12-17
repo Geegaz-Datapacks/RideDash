@@ -1,6 +1,8 @@
 # Get the player's item
 execute on target run item replace block -30000000 0 1602 container.0 from entity @s weapon.mainhand
 
+# TODO: fix interaction code (item test is called on all displays and dyes should be put in the dock's assembling functions)
+
 scoreboard players reset #rida.success rida.var
 execute store result score #rida.success rida.var on vehicle on passengers if entity @s[type=item_display] at @s run function rida:entity/ship/interaction/try_use_item
 

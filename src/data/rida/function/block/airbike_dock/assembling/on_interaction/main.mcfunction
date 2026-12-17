@@ -1,10 +1,10 @@
-# Store the dock's id
+# Get the parent dock's id
 scoreboard players operation $id rida.var = @s rida.id
 
-# Store the player's item
+# Get the player's item
 execute on target run item replace block -30000000 0 1602 container.0 from entity @s weapon.mainhand
 
-# Store the slot that was interacted
+# Get the slot that was interacted with
 data remove storage rida:temp assembling
 data modify storage rida:temp assembling.part.slot set from entity @s data.rida.slot
 
