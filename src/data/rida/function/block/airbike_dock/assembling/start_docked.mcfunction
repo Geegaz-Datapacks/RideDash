@@ -6,7 +6,7 @@ scoreboard players operation $id rida.var = @s rida.id
 
 data remove storage rida:temp assembling
 
-# Disassemble the bike and store its current data and the display's items
+# Disassemble the bike and store its current data
 execute as @n[type=cat,tag=rida.ship.docked,distance=..0.1] run function rida:block/airbike_dock/assembling/on_ship/disassemble
 
 function rida:block/airbike_dock/assembling/start

@@ -10,7 +10,7 @@
             "entity_type": "minecraft:interaction",
             "entity_tags": {
               "all_of": [
-                "rida.airbike_dock_interaction"
+                "rida.assembling_interaction"
               ]
             }
           }

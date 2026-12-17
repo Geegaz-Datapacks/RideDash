@@ -1,6 +1,7 @@
-ride @s mount @n[type=cat,tag=rida.ship.assembling,distance=..2]
+ride @s mount @n[type=cat,tag=rida.new,distance=..2]
 
-tag @s remove rida.airbike_dock_display
+tag @s remove rida.assembling_display
+$tag @s remove rida.assembling_display.$(part)
 
 scoreboard players reset @s rida.id
 

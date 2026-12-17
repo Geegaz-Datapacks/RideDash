@@ -1,0 +1,1 @@
+$kill @n[type=item_display,tag=rida.assembling_display.$(slot),distance=..2,predicate=rida:technical/matches_id]

@@ -1,0 +1,2 @@
+# If this fails, the item is not changed so container.0 still contains the player's item
+$execute store success score $has_part rida.var run item replace block -30000000 0 1602 container.0 from entity @n[type=item_display,tag=rida.assembling_display.$(slot),distance=..2,predicate=rida:technical/matches_id] container.0

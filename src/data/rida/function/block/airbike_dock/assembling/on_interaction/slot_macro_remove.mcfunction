@@ -1,1 +1,0 @@
-$data remove storage rida:temp assembling.slots[{slot:$(slot)}]

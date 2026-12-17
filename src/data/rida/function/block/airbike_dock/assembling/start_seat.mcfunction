@@ -4,14 +4,15 @@ tag @s add rida.airbike_dock.assembling
 scoreboard players operation $id rida.var = @s rida.id
 
 data remove storage rida:temp assembling
-data modify storage rida:temp assembling.rotation set from entity @s Rotation[0]
 
 # Create the display
-function rida:block/airbike_dock/assembling/create_display with storage rida:temp assembling
-execute positioned ~ ~1 ~ as @n[type=item_display,tag=rida.ship_display,distance=..0.1] run function rida:block/airbike_dock/assembling/on_display/detach
+data modify storage rida:temp assembling.part.slot set value "seat"
+data modify storage rida:temp assembling.part.rotation set from entity @s Rotation[0]
+execute positioned ~ ~1 ~ run function rida:block/airbike_dock/assembling/create_display with storage rida:temp assembling.part
+execute positioned ~ ~1 ~ as @n[type=item_display,tag=rida.new,distance=..0.1] run function rida:block/airbike_dock/assembling/on_display/setup with storage rida:temp assembling.part
 
-# Get the seat from the player and store its data
-execute as @p[tag=rida.interacted] run function rida:block/airbike_dock/assembling/on_player/seat
+# Remove the seat item from the player - the item has already been stored
+execute as @p[tag=rida.interacted] run function rida:block/airbike_dock/assembling/on_player/add
 
 data modify storage rida:temp assembling.rida.health set value 20f
 

@@ -1,4 +1,1 @@
-# Create the ship's display
-$summon item_display ~ ~1 ~ {Tags:[rida.ship_display],Rotation:[$(rotation),0f],view_range:2.0,width:3,height:2,teleport_duration:3,interpolation_duration:5,item_display:"head"}
-
-# TODO: set the item after summoning
+$summon item_display ~ ~ ~ {Tags:[rida.ship_display,rida.ship_display.$(slot),rida.new],Rotation:[$(rotation),0f],view_range:2.0,width:3,height:2,teleport_duration:3,interpolation_duration:5,item_display:"head"}

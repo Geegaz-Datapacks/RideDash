@@ -1,1 +1,0 @@
-$execute store success score $slot_filled rida.var run data modify storage rida:temp assembling.slot set from storage rida:temp assembling.slots[{slot:$(slot)}]
