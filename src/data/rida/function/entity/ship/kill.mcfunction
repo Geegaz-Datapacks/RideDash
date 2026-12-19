@@ -1,3 +1,4 @@
+execute on passengers if entity @s[type=item_display,tag=rida.ship_display.seat] run kill @s
 execute on passengers if entity @s[type=item_display] run function rida:block/airbike_dock/assembling/on_display/drop
 execute on passengers if entity @s[type=interaction] run kill @s
 
