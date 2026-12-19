@@ -5,7 +5,7 @@ data modify storage rida:temp assembling.rida.health set from entity @s Health
 data remove storage rida:temp assembling.rida.stats
 
 # Detach the display from the ship
-execute on passengers if entity @s[type=item_display] run function rida:block/airbike_dock/assembling/on_display/detach with entity @s data.rida.part
+execute on passengers if entity @s[type=item_display,tag=rida.ship_display] run function rida:block/airbike_dock/assembling/on_display/detach with entity @s data.rida.part
 
 # Remove the ship's interaction
 execute on passengers if entity @s[type=interaction] run kill @s
