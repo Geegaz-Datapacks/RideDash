@@ -13,11 +13,6 @@
               "slot": "body"
             }
           }
-        },
-        "custom_model_data": {
-          "strings": [
-            "minecraft:red_dye"
-          ]
         }
       }
     },
