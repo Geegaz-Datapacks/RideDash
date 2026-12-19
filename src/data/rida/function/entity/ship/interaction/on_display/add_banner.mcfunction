@@ -1,0 +1,2 @@
+data modify entity @s item.components."minecraft:custom_model_data" set from storage rida:temp interaction.cmd
+data modify entity @s item.components."minecraft:banner_patterns" set from storage rida:temp interaction.banner.patterns
