@@ -22,5 +22,5 @@ execute if entity @s[tag=!rida.ridden,predicate=rida:technical/has_rider] run fu
 execute if entity @s[tag=rida.ridden,predicate=!rida:technical/has_rider] run function rida:entity/ship/player_stopped_riding
 execute if entity @s[tag=rida.ridden,tag=!rida.locked] run function rida:entity/ship/tick_ridden
 
-execute if data storage rida:temp display run function rida:entity/ship/display/set_display
+execute if data storage rida:temp display run function rida:entity/ship/apply_transform
 

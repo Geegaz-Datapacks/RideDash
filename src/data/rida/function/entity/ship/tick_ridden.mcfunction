@@ -1,5 +1,5 @@
 # Get movement & rotation input from the rider
-execute on passengers if entity @s[type=player] at @s run function rida:entity/player/input/get_player_input
+execute on passengers if entity @s[type=player] at @s run function rida:entity/ship/movement/on_player/get_input
 
 # Only apply movement if there's thrust
 tag @s remove rida.moving.tick
@@ -13,10 +13,10 @@ scoreboard players operation #rida.tilt rida.tilt = @s rida.tilt
 execute store result score @s rida.tilt run data get entity @s Rotation[0] 1000.0
 # Only calculate and apply tilt if there was a change in rotation
 data modify storage rida:temp display.transformation.right_rotation set value [0f,0f,0f,1f]
-execute unless score #rida.tilt rida.tilt = @s rida.tilt run function rida:entity/ship/display/apply_tilt
+execute unless score #rida.tilt rida.tilt = @s rida.tilt run function rida:entity/ship/movement/tilt
 
 # Display the fuel on the hud using a macro
 scoreboard players operation #rida.fuel rida.var = @s rida.fuel
 scoreboard players operation #rida.fuel rida.var *= #rida.FUEL_BAR_SCALE rida.var
 execute store result storage rida:temp hud.fuel int 1.0 run scoreboard players operation #rida.fuel rida.var /= @s rida.stat.fuel
-execute on passengers if entity @s[type=player] run function rida:entity/player/show_ship_hud with storage rida:temp hud
+execute on passengers if entity @s[type=player] run function rida:entity/ship/on_player/show_ship_hud with storage rida:temp hud

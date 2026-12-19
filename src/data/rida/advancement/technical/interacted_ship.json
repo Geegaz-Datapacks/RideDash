@@ -19,6 +19,6 @@
     }
   },
   "rewards": {
-    "function": "rida:entity/player/interacted_ship"
+    "function": "rida:entity/ship/interaction/on_player/advancement_iteracted"
   }
 }
