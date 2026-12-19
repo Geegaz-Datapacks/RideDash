@@ -1,0 +1,1 @@
+$execute store success score $has_part rida.var run item replace entity @n[type=item_display,tag=rida.assembling_display.$(slot),distance=..1,predicate=rida:technical/matches_id] container.0 from block -30000000 0 1602 container.0

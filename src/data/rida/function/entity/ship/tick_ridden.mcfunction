@@ -19,4 +19,4 @@ execute unless score #rida.tilt rida.tilt = @s rida.tilt run function rida:entit
 scoreboard players operation #rida.fuel rida.var = @s rida.fuel
 scoreboard players operation #rida.fuel rida.var *= #rida.FUEL_BAR_SCALE rida.var
 execute store result storage rida:temp hud.fuel int 1.0 run scoreboard players operation #rida.fuel rida.var /= @s rida.stat.fuel
-execute on passengers if entity @s[type=player] run function rida:entity/ship/on_player/show_ship_hud with storage rida:temp hud
+execute on passengers if entity @s[type=player] run function rida:entity/ship/movement/on_player/show_ship_hud with storage rida:temp hud
