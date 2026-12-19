@@ -13,6 +13,6 @@ execute on passengers if entity @s[type=item_display,tag=rida.ship_display.seat]
 playsound minecraft:block.wood.break neutral @a[distance=..40]
 
 execute unless entity @p[tag=rida.interacted,gamemode=creative] run function rida:entity/ship/interaction/item/get_axe_damage
-execute as @p[tag=rida.interacted] run function rida:entity/ship/interaction/on_player/use_item_damage
+execute as @p[tag=rida.interacted] run function rida:entity/player/use_item_damage
 
 return 4

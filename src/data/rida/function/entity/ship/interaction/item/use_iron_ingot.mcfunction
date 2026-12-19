@@ -9,6 +9,6 @@ execute store result entity @s Health float 1.0 run scoreboard players operation
 
 playsound rida:entity.airbike.fix neutral @a[distance=..40]
 
-execute as @p[tag=rida.interacted] run function rida:entity/ship/interaction/on_player/use_item_count
+execute as @p[tag=rida.interacted] run function rida:entity/player/use_item_count
 
 return 2

@@ -19,6 +19,6 @@
     }
   },
   "rewards": {
-    "function": "rida:block/airbike_dock/assembling/on_player/advancement"
+    "function": "rida:block/airbike_dock/assembling/on_player/advancement_interact"
   }
 }

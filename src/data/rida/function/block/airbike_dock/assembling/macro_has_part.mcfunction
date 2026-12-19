@@ -1,0 +1,1 @@
+$execute store success score $has_part rida.var if entity @n[type=item_display,tag=rida.assembling_display.$(slot),distance=..1,predicate=rida:technical/matches_id]
